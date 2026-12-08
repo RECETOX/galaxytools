@@ -1,3 +1,4 @@
+---
 name: mztabm
 owner: recetox
 description: |
@@ -15,4 +16,4 @@ suite:
     Tools for handling mzTab-M files using various packages.
   type: repository_suite_definition
 categories:
-  - Metabolomics
+- Metabolomics

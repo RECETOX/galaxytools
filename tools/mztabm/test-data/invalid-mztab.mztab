@@ -1,0 +1,4 @@
+MTD	mzTab-version	2.2.0-M
+MTD	mzTab-ID	Broken Test
+BADLINE	this line carries an invalid section prefix and must be reported
+SMH	[CHARGE]	[SCORE]	[FEATURE ID]	[SM ID]	[COMPOUND NAME]

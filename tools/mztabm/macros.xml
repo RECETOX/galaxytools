@@ -1,0 +1,23 @@
+<macros>
+    <token name="@TOOL_VERSION@">1.0.8</token>
+    <token name="@VERSION_SUFFIX@">0</token>
+    <xml name="bio_tools">
+        <xrefs>
+            <xref type="bio.tools">jmztab-m</xref>
+        </xrefs>
+    </xml>
+    <xml name="requirements">
+        <requirements>
+            <requirement type="package" version="@TOOL_VERSION@">jmztab-m</requirement>
+            <yield/>
+        </requirements>
+    </xml>
+    <xml name="citations">
+        <citations>
+            <citation type="doi">10.5281/zenodo.3662402</citation>
+            <citation type="doi">10.1021/acs.analchem.8b04310</citation>
+            <citation type="doi">10.1021/acs.analchem.9b01987</citation>
+            <yield/>
+        </citations>
+    </xml>
+</macros>

@@ -1,78 +1,129 @@
 <tool id="mztabm_validate" name="mztab-m validate" version="@TOOL_VERSION@+galaxy@VERSION_SUFFIX@" profile="23.0" license="MIT">
     <description>validate mztab-m files</description>
     <macros>
-        <token name="@TOOL_VERSION@">1.0.6</token>
-        <token name="@VERSION_SUFFIX@">0</token>
+        <import>macros.xml</import>
     </macros>
-
-    <xrefs>
-        <xref type="bio.tools">jmztab-m</xref>
-    </xrefs>
-    <requirements>
-        <requirement type="package" version="@TOOL_VERSION@">jmztab-m</requirement>
-    </requirements>
-
-    <command detect_errors="exit_code"><![CDATA[
-        jmztab-m --level $level -c '$input_file' -o '$output_file' $checkSemantic
-    ]]></command>
+    <expand macro="bio_tools"/>
+    <expand macro="requirements"/>
+    <!-- jmztab-m exits with 1 as soon as a single validation message was reported.
+         For a validator that is the expected outcome (the report *is* the result),
+         so only exit codes above 1 (JVM / launcher failures) mark the job as failed. -->
+    <command detect_errors="aggressive"><![CDATA[rc=0; jmztab-m --level '${level}' -c '${input_file}' -o '${output_file}' ${checkSemantic} || rc=\${?}; test \${rc} -le 1 || exit \${rc}]]></command>
     <inputs>
-        <param name="input_file" type="data" format="mztab,txt,json" label="Input file" help="The mzTab-M or plain text file to be validated. mzTab-M is a standard format for reporting metabolomics results." />
+        <param name="input_file" type="data" format="mztab,txt,json" label="Input file" help="The mzTab-M or plain text file to be validated. mzTab-M is a standard format for reporting metabolomics results."/>
         <param name="level" type="select" label="Level" help="Select the validation level: Info (all messages), Warn (warnings and errors), or Error (only errors).">
             <option value="Info" selected="true">Info</option>
             <option value="Warn">Warn</option>
             <option value="Error">Error</option>
         </param>
-        <param argument="--checkSemantic" type="boolean" truevalue="--checkSemantic" falsevalue="" checked="false" label="Check semantic validation" help="If enabled, performs additional semantic validation checks on the input file." />
+        <param argument="--checkSemantic" type="boolean" truevalue="--checkSemantic" falsevalue="" checked="false" label="Check semantic validation" help="If enabled, performs additional semantic (controlled vocabulary) validation checks on the input file. Requires an active internet connection to resolve the CV terms."/>
     </inputs>
     <outputs>
-        <data name="output_file" format="txt" label="${tool.name} on ${on_string}" />
+        <data name="output_file" format="txt"/>
     </outputs>
     <tests>
-        <!-- Hint: You can use [ctrl+alt+t] after defining the inputs/outputs to auto-scaffold some basic test cases. -->
-    <test expect_num_outputs="1">
-        <!--TODO: auto-generated test case. Please fill in the required values-->
-        <param name="input_file" value="MTBLS263.mztab" ftype="mztab"/>
-        <param name="checkSemantic" value="false"/>
-        <param name="level" value="Info"/>
-        <output name="output_file">
-            <assert_contents>
-                <has_text text="commit: '5fee003a3c97695b422bf556f4b5d9eb24080a3c'"/>
-                <has_line line="Validator set to level 'Info'"/>
-                <has_n_lines n="16"/>
-            </assert_contents>
-        </output>
-    </test>
+        <test expect_num_outputs="1">
+            <param name="input_file" value="MTBLS263.mztab" ftype="mztab"/>
+            <param name="checkSemantic" value="false"/>
+            <param name="level" value="Info"/>
+            <output name="output_file" ftype="txt">
+                <assert_contents>
+                    <has_text text="Running jmztabm-cli"/>
+                    <has_text text="version: '@TOOL_VERSION@'"/>
+                    <has_text text="commit: '@TOOL_VERSION@'"/>
+                    <has_line line="Validator set to level 'Info'"/>
+                    <has_text text="Beginning validation of mztab file:"/>
+                    <!-- MTBLS263 declares no mzTab-profile, so exactly one info
+                         message and no warnings or errors are expected. -->
+                    <has_text text="[Info-2052] line -1: No mzTab-profile was declared in the metadata section."/>
+                    <has_text text="There were 1 validation messages including 0 warnings or errors during validation of your file, please check the output for details!"/>
+                    <has_line line="Finished validation!"/>
+                    <not_has_text text="[Error-"/>
+                    <not_has_text text="[Warn-"/>
+                    <not_has_text text="semantic validation"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- The validation level must be honoured: at 'Error' the single info
+             message of the previous test may not leak into the report
+             (regression guard for the MZTabErrorList.addAll level filter fix
+             of jmztab-m 1.0.8). -->
+        <test expect_num_outputs="1">
+            <param name="input_file" value="MTBLS263.mztab" ftype="mztab"/>
+            <param name="checkSemantic" value="false"/>
+            <param name="level" value="Error"/>
+            <output name="output_file" ftype="txt">
+                <assert_contents>
+                    <has_text text="version: '@TOOL_VERSION@'"/>
+                    <has_line line="Validator set to level 'Error'"/>
+                    <has_text text="There were 0 validation messages during validation of your file!"/>
+                    <has_line line="Finished validation!"/>
+                    <not_has_text text="Validator set to level 'Info'"/>
+                    <not_has_text text="[Info-"/>
+                    <not_has_text text="[Warn-"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- A structurally broken file must still deliver a report instead of
+             crashing the tool, and the job must not be marked as failed. -->
+        <test expect_num_outputs="1">
+            <param name="input_file" value="invalid-mztab.mztab" ftype="mztab"/>
+            <param name="checkSemantic" value="false"/>
+            <param name="level" value="Error"/>
+            <output name="output_file" ftype="txt">
+                <assert_contents>
+                    <has_line line="Validator set to level 'Error'"/>
+                    <has_text text="Beginning validation of mztab file:"/>
+                    <has_text text="[Error-1000] line 3:"/>
+                    <has_text text="MUST start with [MTD, SMH, SML, SFH, SMF, SEH, SME, COM]"/>
+                    <has_text text="There were 1 validation messages including 1 warnings or errors during validation of your file, please check the output for details!"/>
+                    <has_line line="Finished validation!"/>
+                    <not_has_text text="No structural or logical errors in"/>
+                </assert_contents>
+            </output>
+        </test>
     </tests>
-    <help><![CDATA[
-.. class:: infomark
+    <help format="markdown"><![CDATA[
+## What it does
 
-**What it does**
+This tool validates **mzTab-M** files with the *jmztab-m* validator. mzTab-M is the
+HUPO-PSI standard tabular format for reporting MS-based metabolomics and lipidomics
+results, including identification and quantification data.
 
-This tool validates mzTab-M files using the jmztab-m validator. mzTab-M is a standardized tabular format for reporting metabolomics results, including identification and quantification data. The validator checks the file for format compliance and, optionally, for semantic correctness.
+The validator checks the file for structural and logical format compliance and,
+optionally, for semantic correctness of the controlled vocabulary (CV) terms used in
+the file. The result is a plain text report listing every message the validator
+produced, together with a summary line giving the total number of messages.
 
-Usage
-.....
+## Usage
 
-1. **Input**
-    - Provide an mzTab-M or plain text file to be validated.
-    - Optionally enable semantic validation for deeper checks.
-    - Choose the desired validation level:
-        - **Info**: Show all messages (informational, warnings, errors).
-        - **Warn**: Show only warnings and errors.
-        - **Error**: Show only errors.
+1. **Input file** - provide an mzTab-M (`mztab`), JSON or plain text dataset to validate.
+2. **Level** - controls which messages are reported:
+    - **Info**: all messages (informational, warnings and errors) - the default.
+    - **Warn**: warnings and errors only.
+    - **Error**: errors only.
+3. **Check semantic validation** - additionally validate the CV terms of the file
+   against the mzTab-M CV mapping.
 
-2. **Output**
-    - A plain text report summarizing the validation results, including any detected issues.
+## Output
 
-**Parameters**
+A plain text dataset containing the validation report: the validator version banner,
+the selected validation level, one line per validation message (with the offending
+line or column where available) and a final summary such as
+`There were N validation messages including M warnings or errors during validation of your file, ...`.
 
-- **Input file**: The mzTab-M or text file to validate.
-- **Check semantic validation**: Enable to perform additional semantic checks.
-- **Level**: Controls the strictness of the validation output.
+## Notes
+
+- A file that produces at least one warning or error is **not** a tool failure: the
+  report dataset is the result and the job stays green. Only a genuine crash of the
+  validator marks the job as failed.
+- **Semantic validation requires an active internet connection**, because the CV
+  terms are resolved against the ontology services used by the default mapping file.
+  On a network-isolated Galaxy instance this option will report errors instead of
+  results.
+- Very large mzTab-M files may need more memory than the JVM default; the memory of
+  the underlying Java virtual machine can be adjusted with the `JAVA_OPTS`
+  (e.g. `JAVA_OPTS="-Xmx4g"`) or `_JAVA_OPTIONS` environment variables.
     ]]></help>
-    <citations>
-        <citation type="doi">10.5281/zenodo.3662402</citation>
-        <citation type="doi">10.1021/acs.analchem.8b04310</citation>
-        <citation type="doi">10.1021/acs.analchem.9b01987</citation>
-    </citations>
+    <expand macro="citations"/>
 </tool>
