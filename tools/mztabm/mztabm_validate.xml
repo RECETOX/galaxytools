@@ -16,7 +16,7 @@
         jmztab-m --level $level -c '$input_file' -o '$output_file' $checkSemantic
     ]]></command>
     <inputs>
-        <param name="input_file" type="data" format="mztab,txt,json" label="Input file" help="The mzTab-M or plain text file to be validated. mzTab-M is a standard format for reporting metabolomics results." />
+        <param name="input_file" type="data" format="mztab2,txt,json" label="Input file" help="The mzTab-M or plain text file to be validated. mzTab-M is a standard format for reporting metabolomics results." />
         <param name="level" type="select" label="Level" help="Select the validation level: Info (all messages), Warn (warnings and errors), or Error (only errors).">
             <option value="Info" selected="true">Info</option>
             <option value="Warn">Warn</option>
