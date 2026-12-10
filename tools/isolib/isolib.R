@@ -83,6 +83,57 @@ parse_args <- function() {
     parsed
 }
 
+# Counts the atoms which are deducted from the compound formula by an adduct,
+# e.g. one hydrogen for [M-H]-. Adducts which do not deduct any atom, like the
+# positive mode adducts, result in an empty vector.
+deducted_atoms <- function(isotopes, formula) {
+    if (!is.character(formula) || formula %in% c("", "FALSE")) {
+        return(numeric())
+    }
+    atoms <- enviPat::check_chemform(isotopes, formula, get_list = TRUE)[[1]]
+    if (length(atoms) == 0) {
+        stop("Could not parse the formula deducted by the adduct: ", formula)
+    }
+    atoms
+}
+
+# Checks if the compounds contain every atom which is deducted by an adduct in
+# a sufficient amount. The atom counts of a compound are multiplied by the
+# number of molecules in the adduct, e.g. 2 for [2M-H]-.
+can_form_adduct <- function(element_counts, atoms, multiplier) {
+    vapply(element_counts, function(counts) {
+        available <- counts[names(atoms)] * multiplier
+        available[is.na(available)] <- 0
+        all(available >= atoms)
+    }, logical(1))
+}
+
+# Selects the compounds for which an adduct can be formed. enviPat's subform
+# does not fail when a compound misses an atom which is deducted by an adduct,
+# e.g. hydrogen for [M-H]-. Instead it returns the error message in place of
+# the chemical formula which makes isopattern crash. Such compounds are
+# reported and skipped instead.
+select_compounds <- function(compound_table, element_counts, isotopes, adduct) {
+    if (adduct$Ion_mode != "negative") {
+        return(rep(TRUE, nrow(compound_table)))
+    }
+    atoms <- deducted_atoms(isotopes, adduct$Formula_ded)
+    if (length(atoms) == 0) {
+        return(rep(TRUE, nrow(compound_table)))
+    }
+
+    possible <- can_form_adduct(element_counts, atoms, adduct$Mult)
+    if (!all(possible)) {
+        message(
+            "Warning: ", sum(!possible),
+            " compound(s) do not contain enough atoms to form the adduct ",
+            adduct$Name, " and were skipped: ",
+            paste(compound_table$name[!possible], collapse = ", ")
+        )
+    }
+    possible
+}
+
 generate_isotope_spectra <- function(compound_table,
                                      adducts_to_use,
                                      append_adducts,
@@ -96,12 +147,44 @@ generate_isotope_spectra <- function(compound_table,
         dplyr::slice_max(abundance, n = 1) |>
         dplyr::filter(!stringr::str_detect(element, "\\[|\\]"))
 
-    chemforms <- enviPat::check_chemform(isotopes, compound_table$formula)[, 2]
+    checked_forms <- enviPat::check_chemform(isotopes, compound_table$formula)
+    if (any(checked_forms$warning)) {
+        stop(
+            "Invalid chemical formula(s): ",
+            paste(compound_table$name[checked_forms$warning], collapse = ", "),
+            ". Please check the formula column of the input file."
+        )
+    }
+
+    chemforms <- checked_forms[, 2]
+    element_counts <- enviPat::check_chemform(
+        isotopes,
+        chemforms,
+        get_list = TRUE
+    )
     spectra <- data.frame()
 
     for (current in adducts_to_use) {
         adduct <- adducts[adducts$Name == current, ]
-        multiplied_chemforms <- enviPat::multiform(chemforms, adduct$Mult)
+        if (nrow(adduct) != 1) {
+            stop("Unknown adduct: ", current)
+        }
+
+        compounds <- select_compounds(
+            compound_table,
+            element_counts,
+            isotopes,
+            adduct
+        )
+        if (!any(compounds)) {
+            next
+        }
+
+        chemforms_adduct <- chemforms[compounds]
+        multiplied_chemforms <- enviPat::multiform(
+            chemforms_adduct,
+            adduct$Mult
+        )
 
         if (adduct$Ion_mode == "negative") {
             merged_chemforms <- enviPat::subform(
@@ -125,18 +208,18 @@ generate_isotope_spectra <- function(compound_table,
 
         if (append_adducts == TRUE) {
             names <- paste(
-                compound_table$name,
+                compound_table$name[compounds],
                 paste0("(", adduct$Name, ")"),
                 sep = " "
             )
         } else {
-            names <- compound_table$name
+            names <- compound_table$name[compounds]
         }
 
         spectra_df <- data.frame(
             name = names,
             adduct = adduct_string,
-            formula = chemforms,
+            formula = chemforms_adduct,
             charge = adduct$Charge,
             ionization_mode = adduct$Ion_mode,
             precursor_mz = precursor_mz,
@@ -144,7 +227,7 @@ generate_isotope_spectra <- function(compound_table,
         )
 
         if ("rt" %in% colnames(compound_table)) {
-            spectra_df$retention_time <- compound_table$rt
+            spectra_df$retention_time <- compound_table$rt[compounds]
         }
 
         patterns <- enviPat::isopattern(
@@ -250,6 +333,13 @@ main <- function() {
         args$threshold,
         args$rel_to
     )
+
+    if (nrow(spectra) == 0) {
+        stop(
+            "No isotopic patterns were computed: none of the compounds can ",
+            "form the selected adduct(s)."
+        )
+    }
 
     if (args$out_format == "msp") {
         write_to_msp(spectra, args$outfile, args$remaining_data)
