@@ -1,0 +1,49 @@
+name	adduct	formula	charge	ionization_mode	precursor_mz	msLevel	rt	mz	isotopes
+caffeine (M+Cl)	[M+Cl]-	C8H10N4O2	-1	negative	229.04977681990906	1	2.51	229.049776889909	13C:0, 15N:0, 37Cl:0
+caffeine (M+Cl)	[M+Cl]-	C8H10N4O2	-1	negative	229.04977681990906	1	2.51	230.046811849909	13C:0, 15N:1, 37Cl:0
+caffeine (M+Cl)	[M+Cl]-	C8H10N4O2	-1	negative	229.04977681990906	1	2.51	230.053131729909	13C:1, 15N:0, 37Cl:0
+caffeine (M+Cl)	[M+Cl]-	C8H10N4O2	-1	negative	229.04977681990906	1	2.51	231.046826779909	13C:0, 15N:0, 37Cl:1
+caffeine (M+Cl)	[M+Cl]-	C8H10N4O2	-1	negative	229.04977681990906	1	2.51	232.050181619909	13C:1, 15N:0, 37Cl:1
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	196.933321457909	13C:0, 37Cl:0
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	197.936676297909	13C:1, 37Cl:0
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	198.930371347909	13C:0, 37Cl:1
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	199.933726187909	13C:1, 37Cl:1
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	200.927421237909	13C:0, 37Cl:2
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	201.930776077909	13C:1, 37Cl:2
+2,4-dichlorophenol (M+Cl)	[M+Cl]-	C6H4Cl2O1	-1	negative	196.93332136790906	1	3.52	202.924471127909	13C:0, 37Cl:3
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	298.816404491909	13C:0, 37Cl:0
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	299.819759331909	13C:1, 37Cl:0
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	300.813454381909	13C:0, 37Cl:1
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	301.816809221909	13C:1, 37Cl:1
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	302.810504271909	13C:0, 37Cl:2
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	303.813859111909	13C:1, 37Cl:2
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	304.807554161909	13C:0, 37Cl:3
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	305.810909001909	13C:1, 37Cl:3
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	306.804604051909	13C:0, 37Cl:4
+pentachlorophenol (M+Cl)	[M+Cl]-	C6H1Cl5O1	-1	negative	298.8164043119091	1	5.53	308.801653941909	13C:0, 37Cl:5
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	316.782517549909	13C:0, 37Cl:0
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	317.785872389909	13C:1, 37Cl:0
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	318.779567439909	13C:0, 37Cl:1
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	319.782922279909	13C:1, 37Cl:1
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	320.776617329909	13C:0, 37Cl:2
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	321.779972169909	13C:1, 37Cl:2
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	322.773667219909	13C:0, 37Cl:3
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	323.777022059909	13C:1, 37Cl:3
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	324.770717109909	13C:0, 37Cl:4
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	325.774071949909	13C:1, 37Cl:4
+1,2,3,4,5,6-hexachlorobenzene (M+Cl)	[M+Cl]-	C6Cl6	-1	negative	316.7825173399091	1	8.54	326.767766999909	13C:0, 37Cl:5
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	528.657928389909	13C:0, 37Cl:0
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	529.661283229909	13C:1, 37Cl:0
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	530.654978279909	13C:0, 37Cl:1
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	531.658333119909	13C:1, 37Cl:1
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	532.652028169909	13C:0, 37Cl:2
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	533.655383009909	13C:1, 37Cl:2
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	534.649078059909	13C:0, 37Cl:3
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	535.652432899909	13C:1, 37Cl:3
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	536.646127949909	13C:0, 37Cl:4
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	537.649482789909	13C:1, 37Cl:4
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	538.643177839909	13C:0, 37Cl:5
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	539.646532679909	13C:1, 37Cl:5
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	540.640227729909	13C:0, 37Cl:6
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	541.643582569909	13C:1, 37Cl:6
+decachlorobiphenyl (M+Cl)	[M+Cl]-	C12Cl10	-1	negative	528.657928059909	1	9.55	542.637277619909	13C:0, 37Cl:7

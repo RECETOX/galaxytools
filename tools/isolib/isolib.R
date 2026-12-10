@@ -7,6 +7,10 @@ library(tidyselect)
 library(stringr)
 library(dplyr)
 
+# the mass of an electron, needed to turn the mass of an ion formula into the
+# mass-to-charge ratio of the ion
+ELECTRON_MASS <- 5.48579909065e-4
+
 isotopes <- data.frame(
     element = character(),
     abundance = numeric(),
@@ -83,46 +87,74 @@ parse_args <- function() {
     parsed
 }
 
-# Counts the atoms which are deducted from the compound formula by an adduct,
-# e.g. one hydrogen for [M-H]-. Adducts which do not deduct any atom, like the
-# positive mode adducts, result in an empty vector.
-deducted_atoms <- function(isotopes, formula) {
+# Counts the atoms which an adduct adds to, or deducts from, the compound
+# formula. enviPat stores "FALSE" for adducts which leave the formula
+# unchanged, e.g. for the radical ions M+ and M-, which results in an empty
+# vector.
+adduct_atoms <- function(isotopes, formula) {
     if (!is.character(formula) || formula %in% c("", "FALSE")) {
         return(numeric())
     }
     atoms <- enviPat::check_chemform(isotopes, formula, get_list = TRUE)[[1]]
     if (length(atoms) == 0) {
-        stop("Could not parse the formula deducted by the adduct: ", formula)
+        stop("Could not parse the formula of the adduct: ", formula)
     }
     atoms
 }
 
-# Checks if the compounds contain every atom which is deducted by an adduct in
-# a sufficient amount. The atom counts of a compound are multiplied by the
-# number of molecules in the adduct, e.g. 2 for [2M-H]-.
-can_form_adduct <- function(element_counts, atoms, multiplier) {
+# enviPat's formula functions expect a count for every element: they loop
+# forever on a formula like the "F" which the adduct M+F adds. The counts are
+# known from the parsed atoms, so the formula is rebuilt from them.
+adduct_formula <- function(atoms) {
+    paste0(names(atoms), atoms, collapse = "")
+}
+
+# The formulas of the ions which the compounds form with an adduct: the compound
+# formula multiplied by the number of molecules in the adduct, with the atoms
+# which the adduct adds and without the atoms which it deducts.
+adduct_chemforms <- function(isotopes, chemforms, adduct) {
+    added <- adduct_atoms(isotopes, adduct$Formula_add)
+    deducted <- adduct_atoms(isotopes, adduct$Formula_ded)
+
+    chemforms <- enviPat::multiform(chemforms, adduct$Mult)
+    if (length(added) > 0) {
+        chemforms <- enviPat::mergeform(chemforms, adduct_formula(added))
+    }
+    if (length(deducted) > 0) {
+        chemforms <- enviPat::subform(chemforms, adduct_formula(deducted))
+    }
+    list(formula = chemforms, added = added, deducted = deducted)
+}
+
+# Checks if the compounds contain every atom which an adduct deducts in a
+# sufficient amount. The atom counts of a compound are multiplied by the number
+# of molecules in the adduct, e.g. 2 for [2M-H]-, and the atoms which the adduct
+# adds itself, e.g. the hydrogen of [M+FA-H]-, can be deducted as well.
+can_form_adduct <- function(element_counts, added, deducted, multiplier) {
     vapply(element_counts, function(counts) {
-        available <- counts[names(atoms)] * multiplier
+        available <- counts[names(deducted)] * multiplier
         available[is.na(available)] <- 0
-        all(available >= atoms)
+        from_adduct <- added[names(deducted)]
+        from_adduct[is.na(from_adduct)] <- 0
+        all(available + from_adduct >= deducted)
     }, logical(1))
 }
 
 # Selects the compounds for which an adduct can be formed. enviPat's subform
-# does not fail when a compound misses an atom which is deducted by an adduct,
-# e.g. hydrogen for [M-H]-. Instead it returns the error message in place of
-# the chemical formula which makes isopattern crash. Such compounds are
-# reported and skipped instead.
-select_compounds <- function(compound_table, element_counts, isotopes, adduct) {
-    if (adduct$Ion_mode != "negative") {
-        return(rep(TRUE, nrow(compound_table)))
-    }
-    atoms <- deducted_atoms(isotopes, adduct$Formula_ded)
-    if (length(atoms) == 0) {
+# does not fail when an atom is missing from the compound, e.g. hydrogen for
+# [M-H]-. Instead it returns the error message in place of the chemical formula
+# which makes isopattern crash. Such compounds are reported and skipped.
+select_compounds <- function(compound_table, element_counts, adduct, ions) {
+    if (length(ions$deducted) == 0) {
         return(rep(TRUE, nrow(compound_table)))
     }
 
-    possible <- can_form_adduct(element_counts, atoms, adduct$Mult)
+    possible <- can_form_adduct(
+        element_counts,
+        ions$added,
+        ions$deducted,
+        adduct$Mult
+    )
     if (!all(possible)) {
         message(
             "Warning: ", sum(!possible),
@@ -170,41 +202,34 @@ generate_isotope_spectra <- function(compound_table,
             stop("Unknown adduct: ", current)
         }
 
+        ions <- adduct_chemforms(isotopes, chemforms, adduct)
         compounds <- select_compounds(
             compound_table,
             element_counts,
-            isotopes,
-            adduct
+            adduct,
+            ions
         )
         if (!any(compounds)) {
             next
         }
 
-        chemforms_adduct <- chemforms[compounds]
-        multiplied_chemforms <- enviPat::multiform(
-            chemforms_adduct,
-            adduct$Mult
-        )
-
-        if (adduct$Ion_mode == "negative") {
-            merged_chemforms <- enviPat::subform(
-                multiplied_chemforms,
-                adduct$Formula_ded
-            )
-        } else {
-            merged_chemforms <- enviPat::mergeform(
-                multiplied_chemforms,
-                adduct$Formula_add
-            )
-        }
-
+        charge <- abs(adduct$Charge)
         charge_string <- paste0(
-            if (adduct$Charge > 0) "+" else "-",
-            if (abs(adduct$Charge) > 1) abs(adduct$Charge) else ""
+            if (charge > 1) charge else "",
+            if (adduct$Charge > 0) "+" else "-"
         )
-        adduct_string <- paste0("[", adduct$Name, "]", charge_string)
-        precursor_mass <- MetaboCoreUtils::calculateMass(multiplied_chemforms)
-        precursor_mz <- precursor_mass + adduct$Mass
+        # the names of the radical ions already end with their charge
+        if (stringr::str_detect(adduct$Name, "[+-]$")) {
+            charge_string <- ""
+        }
+        # the mass-to-charge ratio is computed from the formula of the ion and
+        # not from the mass which enviPat reports for the adduct, because that
+        # mass is per charge and does not always account for the electrons which
+        # the ion loses or gains
+        precursor_mz <- (
+            MetaboCoreUtils::calculateMass(ions$formula[compounds]) -
+                adduct$Charge * ELECTRON_MASS
+        ) / charge
 
         if (append_adducts == TRUE) {
             names <- paste(
@@ -218,8 +243,8 @@ generate_isotope_spectra <- function(compound_table,
 
         spectra_df <- data.frame(
             name = names,
-            adduct = adduct_string,
-            formula = chemforms_adduct,
+            adduct = paste0("[", adduct$Name, "]", charge_string),
+            formula = chemforms[compounds],
             charge = adduct$Charge,
             ionization_mode = adduct$Ion_mode,
             precursor_mz = precursor_mz,
@@ -232,7 +257,7 @@ generate_isotope_spectra <- function(compound_table,
 
         patterns <- enviPat::isopattern(
             isotopes = isotopes,
-            chemforms = merged_chemforms,
+            chemforms = ions$formula[compounds],
             charge = adduct$Charge,
             threshold = threshold,
             rel_to = rel_to,
