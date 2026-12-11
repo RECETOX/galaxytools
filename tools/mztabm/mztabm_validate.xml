@@ -2,7 +2,7 @@
     <description>validate mztab-m files</description>
     <macros>
         <token name="@TOOL_VERSION@">1.0.8</token>
-        <token name="@VERSION_SUFFIX@">0</token>
+        <token name="@VERSION_SUFFIX@">1</token>
     </macros>
     <edam_operations>
         <edam_operation>operation_0336</edam_operation> <!-- Format validation -->
