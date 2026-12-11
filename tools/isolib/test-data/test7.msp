@@ -4,7 +4,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C8H6Cl2O3
 charge: 1
 ionization_mode: positive
-precursor_mz: 220.976675412
+precursor_mz: 220.976675864091
 retention_time: 484.2
 Num Peaks: 5
 220.976675924091 100
@@ -19,7 +19,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C9H15N3O1
 charge: 1
 ionization_mode: positive
-precursor_mz: 182.1287881
+precursor_mz: 182.128788552091
 retention_time: 451.8
 Num Peaks: 3
 182.128788582091 100
@@ -32,7 +32,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C5H2Cl3N1O1
 charge: 1
 ionization_mode: positive
-precursor_mz: 197.927472724
+precursor_mz: 197.927473176091
 retention_time: 499.2
 Num Peaks: 7
 197.927473276091 100
@@ -49,7 +49,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C13H10O3
 charge: 1
 ionization_mode: positive
-precursor_mz: 215.07027018
+precursor_mz: 215.070270632091
 retention_time: 517.8
 Num Peaks: 2
 215.070270632091 100
@@ -61,7 +61,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C13H9F1O3
 charge: 1
 ionization_mode: positive
-precursor_mz: 233.060848368
+precursor_mz: 233.060848820091
 retention_time: 532.2
 Num Peaks: 2
 233.060848800091 100
@@ -73,7 +73,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C6H5N1O3
 charge: 1
 ionization_mode: positive
-precursor_mz: 140.03421902
+precursor_mz: 140.034219472091
 retention_time: 165
 Num Peaks: 2
 140.034219482091 100
@@ -85,7 +85,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C6H4Cl1N1O2
 charge: 1
 ionization_mode: positive
-precursor_mz: 158.000332048
+precursor_mz: 158.000332500091
 retention_time: 172.2
 Num Peaks: 4
 158.000332540091 100
@@ -99,7 +99,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C19H28N2O5S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 397.179168996
+precursor_mz: 397.179169448091
 retention_time: 607.2
 Num Peaks: 5
 397.179169198091 100
@@ -114,7 +114,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C19H28N2O5S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 397.179168996
+precursor_mz: 397.179169448091
 retention_time: 607.2
 Num Peaks: 5
 397.179169198091 100
@@ -129,7 +129,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C10H12N2O3S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 241.064139244
+precursor_mz: 241.064139696091
 retention_time: 747.6
 Num Peaks: 3
 241.064139446091 100
@@ -142,7 +142,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C4H11O3P1S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 171.023927842
+precursor_mz: 171.023928294091
 retention_time: 177
 Num Peaks: 3
 171.023927884091 100
@@ -155,7 +155,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C14H17Cl2N1O2
 charge: 1
 ionization_mode: positive
-precursor_mz: 302.070910144
+precursor_mz: 302.070910596091
 retention_time: 689.4
 Num Peaks: 7
 302.070910666091 100
@@ -172,7 +172,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C11H13Cl1O2
 charge: 1
 ionization_mode: positive
-precursor_mz: 213.067683336
+precursor_mz: 213.067683788091
 retention_time: 585
 Num Peaks: 4
 213.067683818091 100
@@ -186,7 +186,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C12H4Cl2F6N4O1S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 436.945982428
+precursor_mz: 436.945982880091
 retention_time: 750
 Num Peaks: 9
 436.945982590091 100
@@ -205,7 +205,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C12H4Cl2F6N4O2S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 452.940897048
+precursor_mz: 452.940897500091
 retention_time: 771
 Num Peaks: 9
 452.940897210091 100
@@ -224,7 +224,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C16H22Cl1N3O2
 charge: 1
 ionization_mode: positive
-precursor_mz: 324.147330624
+precursor_mz: 324.147331076091
 retention_time: 696.6
 Num Peaks: 6
 324.147331136091 100
@@ -240,7 +240,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C16H11Cl1F6N2O1
 charge: 1
 ionization_mode: positive
-precursor_mz: 397.053685972
+precursor_mz: 397.053686424091
 retention_time: 725.4
 Num Peaks: 5
 397.053686354091 100
@@ -255,7 +255,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C10H11Cl1O3
 charge: 1
 ionization_mode: positive
-precursor_mz: 215.046947892
+precursor_mz: 215.046948344091
 retention_time: 544.8
 Num Peaks: 4
 215.046948374091 100
@@ -269,7 +269,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C7H9N1O2S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 172.042675528
+precursor_mz: 172.042675980091
 retention_time: 362.4
 Num Peaks: 3
 172.042675720091 100
@@ -282,7 +282,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C12H7Cl3O2
 charge: 1
 ionization_mode: positive
-precursor_mz: 288.958438504
+precursor_mz: 288.958438956091
 retention_time: 811.8
 Num Peaks: 7
 288.958439046091 100
@@ -299,7 +299,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C18H15Cl3O8
 charge: 1
 ionization_mode: positive
-precursor_mz: 464.99052648
+precursor_mz: 464.990526932091
 retention_time: 665.4
 Num Peaks: 11
 464.990527022091 100
@@ -320,7 +320,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C12H7Cl3O5S1
 charge: 1
 ionization_mode: positive
-precursor_mz: 368.915253364
+precursor_mz: 368.915253816091
 retention_time: 695.4
 Num Peaks: 11
 368.915253636091 100
@@ -341,7 +341,7 @@ PRECURSORTYPE: [M+H]+
 FORMULA: C9H9N4Cl1
 charge: 1
 ionization_mode: positive
-precursor_mz: 209.058849968
+precursor_mz: 209.058850420091
 retention_time: 402.6
 Num Peaks: 5
 209.058850490091 100

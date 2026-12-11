@@ -14,7 +14,7 @@
 
     <macros>
         <token name="@TOOL_VERSION@">2.6.0</token>
-        <token name="@VERSION_SUFFIX@">5</token>
+        <token name="@VERSION_SUFFIX@">6</token>
     </macros>
 
     <edam_operations>
@@ -24,7 +24,7 @@
         <requirement type="package" version="1.10.0">bioconductor-metabocoreutils</requirement>
         <requirement type="package" version="1.12.0">bioconductor-spectra</requirement>
         <requirement type="package" version="1.6.0">bioconductor-msbackendmsp</requirement>
-        <requirement type="package" version="2.6">r-envipat</requirement>
+        <requirement type="package" version="@TOOL_VERSION@">r-envipat</requirement>
         <requirement type="package" version="2.1.5">r-readr</requirement>
         <requirement type="package" version="1.3.1">r-tidyr</requirement>
         <requirement type="package" version="1.5.1">r-stringr</requirement>
@@ -52,16 +52,66 @@
                 <option value="negative" selected="true">negative</option>
                 <option value="positive">positive</option>
             </param>
+            <!-- The adducts are the ones supported by enviPat, listed with the
+                 most common first. The adduct 2M+3H2O+2H is missing, because
+                 enviPat describes it by the formula H8O6 instead of H8O3, which
+                 makes the computed mass-to-charge ratios wrong for it. -->
             <when value="positive">
                 <param name="adducts" type="select" label="Adducts" multiple="true" help="Adducts to use">
                     <option value="M+H" selected="true">M+H</option>
+                    <option value="M+Na">M+Na</option>
+                    <option value="M+NH4">M+NH4 (ammonium)</option>
+                    <option value="M+K">M+K</option>
+                    <option value="M+">M+ (radical cation)</option>
+                    <option value="M+2H">M+2H</option>
+                    <option value="M+2Na">M+2Na</option>
+                    <option value="M+H+Na">M+H+Na</option>
+                    <option value="M+H+K">M+H+K</option>
+                    <option value="M+H+NH4">M+H+NH4</option>
+                    <option value="M+2Na-H">M+2Na-H</option>
+                    <option value="M+2K-H">M+2K-H</option>
+                    <option value="M+3H">M+3H</option>
+                    <option value="M+3Na">M+3Na</option>
+                    <option value="M+2H+Na">M+2H+Na</option>
+                    <option value="M+H+2Na">M+H+2Na</option>
+                    <option value="M+ACN+H">M+ACN+H (acetonitrile)</option>
+                    <option value="M+ACN+Na">M+ACN+Na (acetonitrile)</option>
+                    <option value="M+ACN+2H">M+ACN+2H (acetonitrile)</option>
+                    <option value="M+2ACN+H">M+2ACN+H (acetonitrile)</option>
+                    <option value="M+2ACN+2H">M+2ACN+2H (acetonitrile)</option>
+                    <option value="M+3ACN+2H">M+3ACN+2H (acetonitrile)</option>
+                    <option value="M+CH3OH+H">M+CH3OH+H (methanol)</option>
+                    <option value="M+DMSO+H">M+DMSO+H</option>
+                    <option value="M+IsoProp+H">M+IsoProp+H (isopropanol)</option>
+                    <option value="M+IsoProp+Na+H">M+IsoProp+Na+H (isopropanol)</option>
+                    <option value="2M+H">2M+H (dimer)</option>
+                    <option value="2M+Na">2M+Na (dimer)</option>
+                    <option value="2M+K">2M+K (dimer)</option>
+                    <option value="2M+NH4">2M+NH4 (dimer)</option>
+                    <option value="2M+ACN+H">2M+ACN+H (dimer)</option>
+                    <option value="2M+ACN+Na">2M+ACN+Na (dimer)</option>
                 </param>
             </when>
             <when value="negative">
                 <param name="adducts" type="select" label="Adducts" multiple="true" help="Adducts to use">
                     <option value="M-H" selected="true">M-H</option>
+                    <option value="M+FA-H">M+FA-H (formate)</option>
+                    <option value="M+Hac-H">M+Hac-H (acetate)</option>
                     <option value="M-2H">M-2H</option>
-                    <option value="2M-H">2M-H</option>
+                    <option value="M+Cl">M+Cl (chloride)</option>
+                    <option value="M+Br">M+Br (bromide)</option>
+                    <option value="M+F">M+F (fluoride)</option>
+                    <option value="M+Na-2H">M+Na-2H</option>
+                    <option value="M+K-2H">M+K-2H</option>
+                    <option value="M-H2O-H">M-H2O-H (loss of water)</option>
+                    <option value="M+H2CO3-H">M+H2CO3-H (carbonate)</option>
+                    <option value="M+TFA-H">M+TFA-H (trifluoroacetate)</option>
+                    <option value="M-">M- (radical anion)</option>
+                    <option value="M-3H">M-3H</option>
+                    <option value="2M-H">2M-H (dimer)</option>
+                    <option value="2M+FA-H">2M+FA-H (dimer, formate)</option>
+                    <option value="2M+Hac-H">2M+Hac-H (dimer, acetate)</option>
+                    <option value="3M-H">3M-H (trimer)</option>
                 </param>
             </when>
         </conditional>
@@ -257,6 +307,181 @@
                 </assert_contents>
             </output>
         </test>
+        <!-- Test 12: Compounds without hydrogen cannot form the adduct M-H.
+             They are skipped, all other compounds are still in the library. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="negative"/>
+                <param name="adducts" value="M-H"/>
+            </conditional>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" file="test10.msp">
+                <assert_contents>
+                    <has_text text="caffeine (M-H)"/>
+                    <has_text text="2,4-dichlorophenol (M-H)"/>
+                    <has_text text="pentachlorophenol (M-H)"/>
+                    <not_has_text text="hexachlorobenzene"/>
+                    <not_has_text text="decachlorobiphenyl"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 13: M-2H needs two hydrogens, so pentachlorophenol, which has
+             only one, is skipped as well. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="negative"/>
+                <param name="adducts" value="M-2H"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" ftype="tabular">
+                <assert_contents>
+                    <has_text text="caffeine (M-2H)"/>
+                    <has_text text="2,4-dichlorophenol (M-2H)"/>
+                    <has_text text="[M-2H]2-"/>
+                    <not_has_text text="pentachlorophenol"/>
+                    <not_has_text text="hexachlorobenzene"/>
+                    <not_has_text text="decachlorobiphenyl"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 14: The same compounds are all included in positive mode,
+             because M+H does not deduct any atom. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+H"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" ftype="tabular">
+                <assert_contents>
+                    <has_text text="caffeine (M+H)"/>
+                    <has_text text="hexachlorobenzene (M+H)"/>
+                    <has_text text="decachlorobiphenyl (M+H)"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 15: A chloride adduct does not deduct an atom, so all compounds
+             are computed and the added chlorine shows up in the isotope
+             pattern. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="negative"/>
+                <param name="adducts" value="M+Cl"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" file="test11.tabular" ftype="tabular">
+                <assert_contents>
+                    <has_text text="hexachlorobenzene (M+Cl)"/>
+                    <has_text text="decachlorobiphenyl (M+Cl)"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 16: The radical cation M+ leaves the compound formula
+             untouched, its mass-to-charge ratio is the mass of the compound
+             minus the mass of an electron. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" file="test12.tabular" ftype="tabular">
+                <assert_contents>
+                    <has_text text="[M]+"/>
+                    <has_text text="hexachlorobenzene (M+)"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 17: A doubly charged adduct divides the mass of the ion by the
+             number of charges, so the precursor of caffeine is at 98.05. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+2H"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" file="test13.tabular" ftype="tabular">
+                <assert_contents>
+                    <has_text text="[M+2H]2+"/>
+                    <!-- the mass-to-charge ratio of the precursor of caffeine,
+                         half of the mass of the ion -->
+                    <has_text text="98.04746423209093"/>
+                    <not_has_text text="195.0876515"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 18: M+2Na-H adds sodium and deducts hydrogen, so the compounds
+             without hydrogen are skipped in positive mode as well. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+2Na-H"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" ftype="tabular">
+                <assert_contents>
+                    <has_text text="caffeine (M+2Na-H)"/>
+                    <has_text text="pentachlorophenol (M+2Na-H)"/>
+                    <not_has_text text="hexachlorobenzene"/>
+                    <not_has_text text="decachlorobiphenyl"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 19: enviPat describes the adduct M+H+NH4 by the formula
+             H1N1H4, which lists hydrogen twice. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+H+NH4"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" ftype="tabular">
+                <assert_contents>
+                    <has_text text="[M+H+NH4]2+"/>
+                    <has_text text="caffeine (M+H+NH4)"/>
+                    <has_text text="hexachlorobenzene (M+H+NH4)"/>
+                </assert_contents>
+            </output>
+        </test>
     </tests>
     <help><![CDATA[
         This tool computes isotopic patterns for given compounds and adduct forms.
@@ -268,6 +493,34 @@
         - **rt** (optional): Retention time.
 
         The output is a spectral library in the MSP format.
+
+        **Adducts**:
+
+        The tool offers the adduct forms which enviPat supports:
+
+        - The radical ions `[M]+` and `[M]-`, which do not change the formula of
+          the compound.
+        - Adducts which add atoms to the compound, e.g. `[M+H]+`, `[M+Na]+` or
+          `[M+Cl]-`, and adducts which deduct atoms from it, e.g. `[M-H]-` or
+          `[M-H2O-H]-`.
+        - Adducts which do both, e.g. `[M+FA-H]-` or `[M+2Na-H]+`.
+        - Adducts with more than one charge, e.g. `[M-2H]2-`. Their
+          mass-to-charge ratio is the mass of the ion divided by the number of
+          charges.
+        - Aggregates of several molecules of the compound, e.g. `[2M-H]-`.
+
+        The formula reported for a compound is always the sum formula of the
+        neutral compound, not the formula of the ion. The number of atoms of the
+        compound is multiplied by the number of molecules in the adduct, so
+        `[2M-H]-` deducts one hydrogen from two molecules of the compound.
+
+        **Compounds which cannot form an adduct**:
+
+        An adduct like [M-H]- deducts a hydrogen from the compound. Compounds
+        which do not contain enough atoms for that, e.g. hexachlorobenzene
+        (C6Cl6) which has no hydrogen at all, cannot form the adduct. Those
+        compounds are skipped and listed in the standard error output of the
+        tool, all other compounds are computed as usual.
 
         Parameters:
 

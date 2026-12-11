@@ -4,7 +4,7 @@ PRECURSORTYPE: [M-H]-
 FORMULA: C8H6Cl2O3
 charge: -1
 ionization_mode: negative
-precursor_mz: 218.962123412
+precursor_mz: 218.962122959909
 Num Peaks: 5
 218.962123019909 100
 219.965477859909 8.65258263418579
@@ -18,7 +18,7 @@ PRECURSORTYPE: [M-H]-
 FORMULA: C9H15N3O1
 charge: -1
 ionization_mode: negative
-precursor_mz: 180.1142361
+precursor_mz: 180.114235647909
 Num Peaks: 3
 180.114235677909 100
 181.111270637909 1.09598940142117
@@ -30,7 +30,7 @@ PRECURSORTYPE: [M-H]-
 FORMULA: C5H2Cl3N1O1
 charge: -1
 ionization_mode: negative
-precursor_mz: 195.912920724
+precursor_mz: 195.912920271909
 Num Peaks: 7
 195.912920371909 100
 196.916275211909 5.40786414636612
@@ -46,7 +46,7 @@ PRECURSORTYPE: [M-H]-
 FORMULA: C13H10O3
 charge: -1
 ionization_mode: negative
-precursor_mz: 213.05571818
+precursor_mz: 213.055717727909
 Num Peaks: 2
 213.055717727909 100
 214.059072567909 14.0604467805519
@@ -57,7 +57,7 @@ PRECURSORTYPE: [M-H]-
 FORMULA: C13H9F1O3
 charge: -1
 ionization_mode: negative
-precursor_mz: 231.046296368
+precursor_mz: 231.046295915909
 Num Peaks: 2
 231.046295895909 100
 232.049650735909 14.0604467805519
