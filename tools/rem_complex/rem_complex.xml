@@ -3,6 +3,14 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_0081</edam_topic> <!-- Structure analysis -->
+    </edam_topics>
+    <edam_operations>
+        <edam_operation>operation_3564</edam_operation> <!-- Chemical redundancy removal -->
+        <edam_operation>operation_2480</edam_operation> <!-- Structure analysis -->
+    </edam_operations>
+
     <expand macro="creator"/>
     <requirements>
         <requirement type="package" version="1.5.3">pandas</requirement>
