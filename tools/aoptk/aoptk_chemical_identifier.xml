@@ -3,6 +3,14 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_2258</edam_topic> <!-- Cheminformatics -->
+    </edam_topics>
+    <edam_operations>
+        <edam_operation>operation_4074</edam_operation> <!-- Compound identification -->
+        <edam_operation>operation_3938</edam_operation> <!-- Virtual screening -->
+    </edam_operations>
+
     <requirements>
         <requirement type="package" version="0.2.0">aoptk</requirement>
         <expand macro="email_credentials"/>
