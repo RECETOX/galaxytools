@@ -218,10 +218,10 @@ generate_isotope_spectra <- function(compound_table,
             if (charge > 1) charge else "",
             if (adduct$Charge > 0) "+" else "-"
         )
-        # the names of the radical ions already end with their charge
-        if (stringr::str_detect(adduct$Name, "[+-]$")) {
-            charge_string <- ""
-        }
+        # the names of the radical ions already end with their charge, which is
+        # moved behind the brackets: the label of the adduct M+ is [M]+
+        adduct_name <- stringr::str_remove(adduct$Name, "[+-]$")
+
         # the mass-to-charge ratio is computed from the formula of the ion and
         # not from the mass which enviPat reports for the adduct, because that
         # mass is per charge and does not always account for the electrons which
@@ -243,7 +243,7 @@ generate_isotope_spectra <- function(compound_table,
 
         spectra_df <- data.frame(
             name = names,
-            adduct = paste0("[", adduct$Name, "]", charge_string),
+            adduct = paste0("[", adduct_name, "]", charge_string),
             formula = chemforms[compounds],
             charge = adduct$Charge,
             ionization_mode = adduct$Ion_mode,

@@ -411,7 +411,7 @@
             </conditional>
             <output name="isotope_library" file="test12.tabular" ftype="tabular">
                 <assert_contents>
-                    <has_text text="[M+]"/>
+                    <has_text text="[M]+"/>
                     <has_text text="hexachlorobenzene (M+)"/>
                 </assert_contents>
             </output>
@@ -498,7 +498,7 @@
 
         The tool offers the adduct forms which enviPat supports:
 
-        - The radical ions `[M+]` and `[M-]`, which do not change the formula of
+        - The radical ions `[M]+` and `[M]-`, which do not change the formula of
           the compound.
         - Adducts which add atoms to the compound, e.g. `[M+H]+`, `[M+Na]+` or
           `[M+Cl]-`, and adducts which deduct atoms from it, e.g. `[M-H]-` or
