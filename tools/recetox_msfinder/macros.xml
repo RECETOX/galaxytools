@@ -1,6 +1,6 @@
 <macros>
     <token name="@TOOL_VERSION@">v3.5.2</token>
-    <token name="@VERSION_SUFFIX@">6</token>
+    <token name="@VERSION_SUFFIX@">7</token>
     
     <xml name="requirements">
         <requirements>
