@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_3801</edam_operation> <!-- Spectral library search -->
+    </edam_operations>
+
     <expand macro="creator"/>
     <expand macro="edam" />
 
