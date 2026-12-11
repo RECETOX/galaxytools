@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_3369</edam_topic> <!-- Chemical biology -->
+    </edam_topics>
+
     <expand macro="creator"/>
     <xrefs>
         <xref type="bio.tools">biotransformer</xref>
