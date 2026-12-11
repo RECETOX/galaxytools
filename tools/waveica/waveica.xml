@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_3172</edam_topic> <!-- Metabolomics -->
+    </edam_topics>
+
     <expand macro="annotation"/>
     <expand macro="creator"/>
 
