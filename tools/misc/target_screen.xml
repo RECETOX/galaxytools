@@ -2,8 +2,11 @@
     <description>Extract peaks from recetox-aplcms tables using a list of target ions</description>
     <macros>
         <token name="@TOOL_VERSION@">0.1.0</token>
-        <token name="@VERSION_SUFFIX@">2</token>
+        <token name="@VERSION_SUFFIX@">3</token>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_3343</edam_topic> <!-- Compound libraries and screening -->
+    </edam_topics>
 
     <creator>
       <person
