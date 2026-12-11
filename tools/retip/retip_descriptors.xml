@@ -3,6 +3,12 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_3931</edam_topic> <!-- Chemometrics -->
+        <edam_topic>topic_2258</edam_topic> <!-- Cheminformatics -->
+        <edam_topic>topic_3343</edam_topic> <!-- Compound libraries and screening -->
+    </edam_topics>
+
     <expand macro="refs"/>
     <expand macro="creator"/>
 
