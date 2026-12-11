@@ -67,6 +67,7 @@
                     <option value="M+2Na">M+2Na</option>
                     <option value="M+H+Na">M+H+Na</option>
                     <option value="M+H+K">M+H+K</option>
+                    <option value="M+H+NH4">M+H+NH4</option>
                     <option value="M+2Na-H">M+2Na-H</option>
                     <option value="M+2K-H">M+2K-H</option>
                     <option value="M+3H">M+3H</option>
@@ -457,6 +458,27 @@
                     <has_text text="pentachlorophenol (M+2Na-H)"/>
                     <not_has_text text="hexachlorobenzene"/>
                     <not_has_text text="decachlorobiphenyl"/>
+                </assert_contents>
+            </output>
+        </test>
+        <!-- Test 19: enviPat describes the adduct M+H+NH4 by the formula
+             H1N1H4, which lists hydrogen twice. -->
+        <test>
+            <param name="input_file" value="no_hydrogen_neg.tsv"/>
+            <conditional name="ionization">
+                <param name="ionization" value="positive"/>
+                <param name="adducts" value="M+H+NH4"/>
+            </conditional>
+            <param name="formatting|out_format" value="tabular"/>
+            <conditional name="rel_to">
+                <param name="value" value="0"/>
+                <param name="threshold" value="1.0"/>
+            </conditional>
+            <output name="isotope_library" ftype="tabular">
+                <assert_contents>
+                    <has_text text="[M+H+NH4]2+"/>
+                    <has_text text="caffeine (M+H+NH4)"/>
+                    <has_text text="hexachlorobenzene (M+H+NH4)"/>
                 </assert_contents>
             </output>
         </test>
