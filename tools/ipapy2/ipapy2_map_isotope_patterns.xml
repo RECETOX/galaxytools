@@ -3,6 +3,9 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_3632</edam_operation> <!-- Isotopic distributions calculation -->
+    </edam_operations>
 
     <expand macro="requirements"/>
 

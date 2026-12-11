@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_0226</edam_operation> <!-- Annotation -->
+    </edam_operations>
+
     
     <expand macro="requirements"/>
 
