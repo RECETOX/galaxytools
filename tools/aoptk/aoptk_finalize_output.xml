@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_3625</edam_operation> <!-- Relation extraction -->
+    </edam_operations>
+
     <requirements>
         <expand macro="requirements"/>
         <requirement type="package" version="3.1.5">openpyxl</requirement>
