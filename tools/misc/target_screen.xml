@@ -4,6 +4,9 @@
         <token name="@TOOL_VERSION@">0.1.0</token>
         <token name="@VERSION_SUFFIX@">2</token>
     </macros>
+    <edam_topics>
+        <edam_topic>topic_3343</edam_topic> <!-- Compound libraries and screening -->
+    </edam_topics>
 
     <creator>
       <person
