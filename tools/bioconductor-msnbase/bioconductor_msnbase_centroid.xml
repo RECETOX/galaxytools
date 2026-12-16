@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_3214</edam_operation> <!-- Spectral analysis -->
+    </edam_operations>
+
     <expand macro="xrefs"/>
     <expand macro="creator"/>
     <expand macro="requirements"/>
