@@ -27,7 +27,7 @@ exemplars:
     shed_yml: https://raw.githubusercontent.com/galaxyproject/tools-iuc/main/tools/seqtk/.shed.yml
 
 # repo is optional — falls back to GITHUB_REPOSITORY env var (set automatically in GitHub Actions)
-repo: RECETOX/galaxytools
+# repo: RECETOX/galaxytools
 
 # tool_owner is optional — defaults to 'iuc' for galaxyproject/tools-iuc,
 # otherwise the GitHub repo owner (first part of owner/repo)
