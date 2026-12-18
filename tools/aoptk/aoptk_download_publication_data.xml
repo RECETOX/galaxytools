@@ -10,6 +10,10 @@
             </param>
         </xml>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_0305</edam_operation> <!-- Literature search -->
+    </edam_operations>
+
     <requirements>
         <expand macro="requirements"/>
         <expand macro="email_credentials"/>

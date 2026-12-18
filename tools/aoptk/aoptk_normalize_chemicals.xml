@@ -3,6 +3,10 @@
     <macros>
         <import>macros.xml</import>
     </macros>
+    <edam_operations>
+        <edam_operation>operation_3502</edam_operation> <!-- Chemical similarity enrichment -->
+    </edam_operations>
+
     <requirements>
         <expand macro="requirements"/>
         <expand macro="openai_config"/>
